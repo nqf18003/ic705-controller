@@ -70,15 +70,15 @@ input[type=range]:disabled::-webkit-slider-thumb { background: var(--sub); }
 .lock.disabled { opacity: .45; }
 .lock.disabled .track { cursor: default; }
 .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
-/* 1 行目: つなぎ方（USB・Bluetooth）と接続ボタン。2 行目: 切断・デモ */
+/* 1 行目: 接続方法のリスト（USB・Bluetooth）と接続ボタン。2 行目: 切断・デモ */
 .connrow { flex: 1 1 100%; display: flex; gap: 8px; }
-#via { flex: 2; margin-top: 0; }
-/* ボーレートの選び（本体の CI-V USB ボーレートに合わせる。初期設定オートなら 115200 のままでよい） */
-.baud { width: 100%; font-size: 1rem; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+#via { flex: 1; min-width: 0; }
+/* リスト（接続方法・ボーレート） */
+.pick { width: 100%; font-size: 1.05rem; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
 button { flex: 1; font-size: 1.05rem; padding: 12px; border-radius: 10px; border: 1px solid var(--line);
          background: var(--card); color: var(--fg); }
 button#connect { background: var(--accent); color: #fff; border-color: var(--accent); }
-button:disabled { opacity: .45; }
+button:disabled, .pick:disabled { opacity: .45; }
 .status { color: var(--sub); min-height: 3em; margin: 16px 0 4px; }
 details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-top: 12px; }
 summary { cursor: pointer; }

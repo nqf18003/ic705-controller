@@ -212,10 +212,10 @@
 
   <div class="buttons">
     <div class="connrow">
-      <div id="via" class="seg two" role="group" data-i18n-aria="viaAria">
-        <button data-via="usb">USB</button>
-        <button data-via="bt">Bluetooth</button>
-      </div>
+      <select id="via" class="pick" data-i18n-aria="viaAria">
+        <option value="usb">USB</option>
+        <option value="bt">Bluetooth</option>
+      </select>
       <button id="connect" data-i18n="connect"></button>
     </div>
     <button id="disconnect" disabled data-i18n="disconnect"></button>
@@ -227,7 +227,7 @@
   <details id="baudBox">
     <summary data-i18n="baudTitle"></summary>
     <p class="note" data-i18n="baudNote"></p>
-    <select id="baud" class="baud" data-i18n-aria="baudAria"></select>
+    <select id="baud" class="pick" data-i18n-aria="baudAria"></select>
   </details>
 
   <details>

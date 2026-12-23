@@ -58,7 +58,7 @@ function log(msg) {
 }
 // バンドの記憶だけの記録（2026-11-15）。いつもの記録は読み出しですぐ流れて消えるので、バンドの記憶の読み書きと
 // バンドボタンで移った先・その理由だけを別に残す（古い順。つなぐたびに消す）。APP_VER は、古い版が開かれていないか見分けるため。
-const APP_VER = '2026-12-23-1'; // 変えたら sw.js の CACHE も同じ名前に変える
+const APP_VER = '2026-12-23-2'; // 変えたら sw.js の CACHE も同じ名前に変える
 function blog(msg) {
   log(msg);
   const el = $('bandLog');
@@ -813,7 +813,7 @@ function setButtons(connected) {
   $('demo').disabled = connected;
   $('disconnect').disabled = !connected;
   $('baud').disabled = connected;
-  document.querySelectorAll('#via button').forEach((b) => { b.disabled = connected; });
+  $('via').disabled = connected;
   updateControls();
 }
 
@@ -1991,22 +1991,18 @@ $('baud').addEventListener('change', () => {
   try { localStorage.setItem('ic705ctrl.baud', String(baud)); } catch (e) { /* 覚えられなくても動く */ }
 });
 
-// ---- つなぎ方の選び（USB・Bluetooth） ----
+// ---- 接続方法のリスト（USB・Bluetooth） ----
 function showVia() {
-  document.querySelectorAll('#via button').forEach((b) => {
-    b.classList.toggle('on', b.dataset.via === via);
-    b.setAttribute('aria-pressed', String(b.dataset.via === via));
-  });
+  $('via').value = via;
   $('baudBox').hidden = via === 'bt';   // ボーレートは USB だけ
   if (via === 'bt') status(canUse('bt') ? 'stHelloBt' : 'stNoBt');
   else status(!canUse('usb') ? 'stNoSerial' : useUsb() ? 'stHelloUsb' : 'stHello');
 }
-document.querySelectorAll('#via button').forEach((b) => b.addEventListener('click', () => {
-  if (link) return;
-  via = b.dataset.via;
+$('via').addEventListener('change', () => {
+  via = $('via').value;
   try { localStorage.setItem('ic705ctrl.via', via); } catch (e) { /* 覚えられなくても動く */ }
   showVia();
-}));
+});
 showVia();
 renderLang();
 

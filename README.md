@@ -18,14 +18,14 @@ Icom IC-705 に USB か Bluetooth でつなぎ、ブラウザーから操作す�
 - RIT・ΔTX、CW（スピード・キーの種類・ブレークイン・モールスの文章。本当に電波が出ます）
 - 送信出力、モード・フィルター、受信（P.AMP・NOTCH・NB・NR）
 
-## つなぎ方
-「USB」か「Bluetooth」を選んで「接続」を押します。はじめてのときの手順は、ページの「はじめてつなぐとき」にあります。
-「デモ」ボタンで、無線機が無くても画面を試せます。
+## 接続方法
+リストから「USB」か「Bluetooth」を選択して「接続」を押します。初回はページの「初回接続の手順」を参照してください。
+「デモ」は無線機なしで動作します。
 
-## データの行き先
-- 無線機へ CI-V の命令を送るだけです。外のサービスへは何も送りません。
-- 定型文・表示の設定・Bluetooth の端末番号は、この端末のブラウザーの中（localStorage）に覚えます。
-  USB 版・Bluetooth 版の設定があれば、初めて開いたときに写します。
+## データの扱い
+- 通信先は無線機（CI-V）だけです。外部サービスへの送信はありません。
+- 定型文・表示設定・Bluetooth のクライアント ID は、ブラウザーの localStorage に保存します。
+  USB 版・Bluetooth 版の設定は、初回に引き継ぎます。
 
 個人が作ったもので、Icom とは関係ありません。使うときは自己責任でお願いします。
 
@@ -40,7 +40,7 @@ Icom IC-705 に USB か Bluetooth でつなぎ、ブラウザーから操作す�
 
 A simple web page to control the Icom IC-705 over USB or Bluetooth from Chrome/Edge on a PC or Chrome on Android
 (Firefox, Safari, iPhone and iPad are not supported).
-Select "USB" or "Bluetooth" and press "Connect". See "First-time connection" on the page. "Demo" works without a radio.
+Select "USB" or "Bluetooth" from the list and press "Connect". See "First-time setup" on the page. "Demo" works without a radio.
 
 The page only sends CI-V commands to the radio. Nothing is sent to any other service; settings stay in your browser.
 This is a personal project and is not affiliated with Icom. Use at your own risk.
