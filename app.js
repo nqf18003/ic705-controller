@@ -58,7 +58,7 @@ function log(msg) {
 }
 // バンドの記憶だけの記録（2026-11-15）。いつもの記録は読み出しですぐ流れて消えるので、バンドの記憶の読み書きと
 // バンドボタンで移った先・その理由だけを別に残す（古い順。つなぐたびに消す）。APP_VER は、古い版が開かれていないか見分けるため。
-const APP_VER = '2026-12-23-2'; // 変えたら sw.js の CACHE も同じ名前に変える
+const APP_VER = '2026-12-23-3'; // 変えたら sw.js の CACHE も同じ名前に変える
 function blog(msg) {
   log(msg);
   const el = $('bandLog');
@@ -487,7 +487,7 @@ const parser = new FrameParser((f) => {
   } else if (cmd === 0x16 && f[5] === 0x47 && f.length >= 8) {
     onRadioCw('bk', f[6]);
   } else if (cmd === 0x16 && f[5] === 0x50 && f.length >= 8) {
-    setLocked(f[6] === 0x01);
+    onRadioLock(f[6] === 0x01);
   } else if (cmd === 0xFA) {
     log(t('lgNg'));
   }
@@ -720,6 +720,7 @@ async function connect(kind) {
   // 前の接続の周波数を消す（COM ポートを変えてつなぎ直したとき、前の周波数が残って「読めた」ように見えないように。IC-9700 版で分かった）
   $('freq').textContent = '--.---.---';
   ble = via === 'bt'; granted = false; clearTimeout(nudgeTimer);
+  lockSentAt = 0; clearTimeout(lockTimer);
   lastReply = 0; heard = false; turnIdx = slowIdx = 0; pollBusy = false; load.depth = 0; curHz = 0; step = 0; pendingHz = 0; pollCount = 0; radioTs = null; dtxOn = null; ritOn = null; cw.wpm = cw.pct = cw.bk = cw.key = null; resetPower(); fil.mode = fil.fil = fil.idx = null; resetRx(); bandMem = {}; stacks = {}; inUse = {}; guessUse = {}; lastBandCode = 0;
   // 前の回の後片付け（受け取り途中のかけらと、返事を待っている印。2026-11-15 見直し）
   parser.buf = []; openReplyGate();
@@ -883,40 +884,57 @@ function setLocked(v) {
   locked = v;
   updateControls();
 }
-// すべらせたときだけ切り替える（軽く押しただけ・まわりを押しただけでは変わらない。ユーザーの希望）
-async function sendLock(want) {
+// このページがロックを送ったあと LOCK_HOLD_MS の間は、本体の読み値で表示を変えない（2026-12-23。送る前に読んだ古い返事があとから届いて、
+// 外した直後に「ロック ON」へ戻ることがあった）。そのあと 1 回読み直して、本当に変わったか確かめる
+const LOCK_HOLD_MS = 1500;
+let lockSentAt = 0, lockTimer = null;
+function onRadioLock(v) {
+  if (Date.now() - lockSentAt < LOCK_HOLD_MS) return;
+  setLocked(v);
+}
+async function putLock(want) {
   setLocked(want);
+  lockSentAt = Date.now();
+  clearTimeout(lockTimer);
   try {
     await send(civ(0x16, 0x50, want ? 0x01 : 0x00), t(want ? 'nLock' : 'nUnlock'));
-    setTimeout(() => send(civ(0x16, 0x50)), 300);   // 本当に変わったか読み直す
-  } catch (e) { log(t('lgSendFail', { msg: e.message })); }
+  } catch (e) { lockSentAt = 0; throw e; }
+  lockSentAt = Date.now();   // 送り終えた時刻から数え直す
+  clearTimeout(lockTimer);
+  // CW の文章を送っている間は、余分な命令を送らない（終わればいつもの読み出しで合う）
+  lockTimer = setTimeout(() => { if (link && !cwBusy) send(civ(0x16, 0x50)).catch(() => {}); }, LOCK_HOLD_MS + 50);
+}
+// すべらせたときだけ切り替える（軽く押しただけ・まわりを押しただけでは変わらない。ユーザーの希望）
+async function sendLock(want) {
+  try { await putLock(want); } catch (e) { log(t('lgSendFail', { msg: e.message })); }
 }
 (() => {
   const track = $('lock'), thumb = track.querySelector('.thumb');
-  const MIN = 3, MAX = 55;          // つまみの左端の位置（px）。style.css と合わせる
+  const MIN = 4, MAX = 60;          // つまみの左端の位置（px）。style.css と合わせる
   let drag = null;
   track.addEventListener('pointerdown', (e) => {
     if (!link) return;
     try { track.setPointerCapture(e.pointerId); } catch (err) { /* 無視 */ }
-    drag = { x: e.clientX, start: locked ? MAX : MIN, pos: locked ? MAX : MIN };
+    drag = { id: e.pointerId, x: e.clientX, start: locked ? MAX : MIN, pos: locked ? MAX : MIN };
     track.classList.add('dragging');
   });
-  track.addEventListener('pointermove', (e) => {
-    if (!drag) return;
+  const move = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
     drag.pos = Math.max(MIN, Math.min(MAX, drag.start + (e.clientX - drag.x)));
     thumb.style.left = drag.pos + 'px';
-  });
-  const end = () => {
-    if (!drag) return;
+  };
+  track.addEventListener('pointermove', move);
+  const end = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
     const d = drag; drag = null;
     track.classList.remove('dragging');
     thumb.style.left = '';
-    // 反対側の 4 分の 3 より先まですべらせたときだけ切り替える
-    const goal = MIN + (MAX - MIN) * 0.75, back = MAX - (MAX - MIN) * 0.75;
+    // 半分を少し過ぎる所（55%、約 31px）まですべらせたときだけ切り替える（2026-12-23。前は 4 分の 3 = 39px で、指では外しにくかった）
+    const goal = MIN + (MAX - MIN) * 0.55, back = MAX - (MAX - MIN) * 0.55;
     if (!locked && d.pos >= goal) sendLock(true);
     else if (locked && d.pos <= back) sendLock(false);
   };
-  track.addEventListener('pointerup', end);
+  track.addEventListener('pointerup', (e) => { move(e); end(e); });   // 離した位置まで数える
   track.addEventListener('pointercancel', end);
 })();
 
@@ -1282,8 +1300,7 @@ async function cwSendText(text) {
     if (cwLockJob) cwLockJob = job;          // 前の文章でかけたロックを、そのまま引き継ぐ
     else if (!locked) {
       cwLockJob = job;
-      setLocked(true);
-      await send(civ(0x16, 0x50, 0x01), t('nLock'));
+      await putLock(true);
       clog(t('clLock'));
     }
     if (job !== cwJob || !link) return;
@@ -1324,10 +1341,8 @@ async function cwSendText(text) {
 }
 let cwLockJob = 0;   // 送るときにこのページがかけたロックの持ち主（文章の番号）。0 = かけていない
 function cwUnlock() {
-  setLocked(false);
   clog(t('clUnlock'));
-  send(civ(0x16, 0x50, 0x00), t('nUnlock')).catch((e) => log(t('lgSendFail', { msg: e.message })));
-  setTimeout(() => { if (link) send(civ(0x16, 0x50)).catch(() => {}); }, 300);   // 本当に外れたか読み直す
+  sendLock(false);
 }
 async function cwStop(quiet) {
   cwJob++; cwBusy = false; showCwMsg();
