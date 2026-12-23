@@ -29,6 +29,9 @@ Icom IC-705 に USB か Bluetooth でつなぎ、ブラウザーから操作す�
 
 個人が作ったもので、Icom とは関係ありません。使うときは自己責任でお願いします。
 
+## 参考にしたもの
+Bluetooth（BLE）の接続手順は、公開されている [SatHunter](https://github.com/brills/SatHunter) と [K7MDL2 の IC-705-BLE-Serial-Example](https://github.com/K7MDL2/IC-705-BLE-Serial-Example) を参考にしました。コードは含んでいません。
+
 ## ライセンス
 MIT License（[LICENSE](LICENSE)）
 
@@ -47,6 +50,9 @@ Select "USB" or "Bluetooth" from the list and press "Connect". See "First-time s
 
 The page only sends CI-V commands to the radio. Nothing is sent to any other service; settings stay in your browser.
 This is a personal project and is not affiliated with Icom. Use at your own risk.
+
+## References
+The Bluetooth (BLE) connection procedure is based on the public [SatHunter](https://github.com/brills/SatHunter) and [K7MDL2 IC-705-BLE-Serial-Example](https://github.com/K7MDL2/IC-705-BLE-Serial-Example) projects. No code from them is included.
 
 ## License
 MIT License ([LICENSE](LICENSE))
