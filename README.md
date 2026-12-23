@@ -2,8 +2,8 @@
 
 **▶ 使う（公開ページ）: https://nqf18003.github.io/ic705-controller/**
 
-> **試験中です。実機での確認はまだ終わっていません。** 送信（CW の文章など）もできるページなので、試すときはご注意ください。
-> 実機で確かめてある版は [USB 版](https://nqf18003.github.io/ic705-usb-controller/) と [Bluetooth 版](https://nqf18003.github.io/ic705-bt-controller/) です。
+> パソコンと Android の USB・Bluetooth で、実機での動作を確認しています。
+> 送信（CW の文章など）もできるページなので、使うときはご注意ください。
 
 [English is below](#ic-705-usbbluetooth-controller-for-cw)
 
@@ -41,8 +41,8 @@ MIT License（[LICENSE](LICENSE)）
 
 **▶ Open the page: https://nqf18003.github.io/ic705-controller/**
 
-> **Under test. It has not been verified with a real radio yet.** This page can make the radio transmit (CW messages etc.), so please be careful.
-> Versions verified with a real radio: [USB](https://nqf18003.github.io/ic705-usb-controller/) and [Bluetooth](https://nqf18003.github.io/ic705-bt-controller/).
+> Tested with a real IC-705 over USB and Bluetooth, on a PC and on Android.
+> This page can make the radio transmit (CW messages etc.), so please be careful.
 
 A simple web page to control the Icom IC-705 over USB or Bluetooth from Chrome/Edge on a PC or Chrome on Android
 (Firefox, Safari, iPhone and iPad are not supported).
