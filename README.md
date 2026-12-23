@@ -2,6 +2,8 @@
 
 **▶ 使う（公開ページ）: https://nqf18003.github.io/ic705-controller/**
 
+**⬇ ダウンロード（パソコン用 zip。オフラインで使用可）: https://github.com/nqf18003/ic705-controller/releases/latest**
+
 > パソコンと Android の USB・Bluetooth で、実機での動作を確認しています。
 > 送信（CW の文章など）もできるページなので、使うときはご注意ください。
 
@@ -40,6 +42,8 @@ MIT License（[LICENSE](LICENSE)）
 # IC-705 USB/Bluetooth Controller (for CW)
 
 **▶ Open the page: https://nqf18003.github.io/ic705-controller/**
+
+**⬇ Download (zip for PC, works offline): https://github.com/nqf18003/ic705-controller/releases/latest**
 
 > Tested with a real IC-705 over USB and Bluetooth, on a PC and on Android.
 > This page can make the radio transmit (CW messages etc.), so please be careful.
