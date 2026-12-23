@@ -58,7 +58,7 @@ function log(msg) {
 }
 // バンドの記憶だけの記録（2026-11-15）。いつもの記録は読み出しですぐ流れて消えるので、バンドの記憶の読み書きと
 // バンドボタンで移った先・その理由だけを別に残す（古い順。つなぐたびに消す）。APP_VER は、古い版が開かれていないか見分けるため。
-const APP_VER = '2026-12-23-3'; // 変えたら sw.js の CACHE も同じ名前に変える
+const APP_VER = '2026-12-23-4'; // 変えたら sw.js の CACHE も同じ名前に変える
 function blog(msg) {
   log(msg);
   const el = $('bandLog');
@@ -910,17 +910,19 @@ async function sendLock(want) {
 }
 (() => {
   const track = $('lock'), thumb = track.querySelector('.thumb');
-  const MIN = 4, MAX = 60;          // つまみの左端の位置（px）。style.css と合わせる
+  const MIN = 4, THUMB = 48;        // つまみの左端の位置と幅（px）。style.css と合わせる
+  const NEED = 31;                  // 切り替わるのに必要なすべらせる距離（px）。スイッチの長さによらず同じ（前は 39px で、指では外しにくかった。2026-12-23）
   let drag = null;
   track.addEventListener('pointerdown', (e) => {
     if (!link) return;
     try { track.setPointerCapture(e.pointerId); } catch (err) { /* 無視 */ }
-    drag = { id: e.pointerId, x: e.clientX, start: locked ? MAX : MIN, pos: locked ? MAX : MIN };
+    const max = track.clientWidth - THUMB - MIN, start = locked ? max : MIN;   // スイッチの長さは画面の幅で変わる
+    drag = { id: e.pointerId, x: e.clientX, start, pos: start, max };
     track.classList.add('dragging');
   });
   const move = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
-    drag.pos = Math.max(MIN, Math.min(MAX, drag.start + (e.clientX - drag.x)));
+    drag.pos = Math.max(MIN, Math.min(drag.max, drag.start + (e.clientX - drag.x)));
     thumb.style.left = drag.pos + 'px';
   };
   track.addEventListener('pointermove', move);
@@ -929,10 +931,8 @@ async function sendLock(want) {
     const d = drag; drag = null;
     track.classList.remove('dragging');
     thumb.style.left = '';
-    // 半分を少し過ぎる所（55%、約 31px）まですべらせたときだけ切り替える（2026-12-23。前は 4 分の 3 = 39px で、指では外しにくかった）
-    const goal = MIN + (MAX - MIN) * 0.55, back = MAX - (MAX - MIN) * 0.55;
-    if (!locked && d.pos >= goal) sendLock(true);
-    else if (locked && d.pos <= back) sendLock(false);
+    if (!locked && d.pos >= MIN + NEED) sendLock(true);
+    else if (locked && d.pos <= d.max - NEED) sendLock(false);
   };
   track.addEventListener('pointerup', (e) => { move(e); end(e); });   // 離した位置まで数える
   track.addEventListener('pointercancel', end);
