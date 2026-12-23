@@ -29,6 +29,9 @@ Icom IC-705 に USB か Bluetooth でつなぎ、ブラウザーから操作す�
 
 個人が作ったもので、Icom とは関係ありません。使うときは自己責任でお願いします。
 
+## ライセンス
+MIT License（[LICENSE](LICENSE)）
+
 ---
 
 # IC-705 USB/Bluetooth Controller (for CW)
@@ -44,3 +47,6 @@ Select "USB" or "Bluetooth" from the list and press "Connect". See "First-time s
 
 The page only sends CI-V commands to the radio. Nothing is sent to any other service; settings stay in your browser.
 This is a personal project and is not affiliated with Icom. Use at your own risk.
+
+## License
+MIT License ([LICENSE](LICENSE))
