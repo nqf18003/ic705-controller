@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IC-705 USB/Bluetooth コントローラー (for CW)</title>
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 <!-- オフライン対応（ホーム画面に追加）用。zip 版では make-zip.ps1 がこのコメントと manifest の行を消す -->
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -15,6 +16,7 @@
   <div class="top">
     <h1 data-i18n="title"></h1>
     <div class="topbtns">
+      <select id="theme" class="langbtn themesel" data-i18n-aria="themeAria"><option value="auto" data-i18n="themeAuto"></option><option value="light" data-i18n="themeLight"></option><option value="dark" data-i18n="themeDark"></option></select>
       <button id="colsBtn" class="langbtn"></button>
       <button id="lang" class="langbtn" data-i18n="langButton"></button>
     </div>

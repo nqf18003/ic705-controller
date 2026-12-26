@@ -92,6 +92,10 @@ const TEXTS = {
   offNote:      ['アイコン版はオンライン時に自動更新。zip 版は自動更新されません。',
                  'The installed version updates automatically when online. The zip version does not.'],
   logTitle:     ['通信ログ', 'Communication log'],
+  themeAria:    ['画面の色', 'Screen colors'],
+  themeAuto:    ['色：自動', 'Color: Auto'],
+  themeLight:   ['色：明るい', 'Color: Light'],
+  themeDark:    ['色：暗い', 'Color: Dark'],
   langButton:   ['English', '日本語'],
   // 列の切り替えボタン（押すと切り替わる先を書く。言語のボタンと同じ考え方）
   cols1Button:  ['1 列にする', '1 column'],

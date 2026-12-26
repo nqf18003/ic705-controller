@@ -1,9 +1,10 @@
-:root { --bg: #f6f7f9; --fg: #1b1f24; --sub: #5b6470; --card: #fff; --line: #d5dae0; --accent: #0b6bcb; --warn: #c62828;
+/* 色は <html data-theme="dark"> のとき暗い。theme.js が、選んだ色（自動なら端末の設定）に合わせて付ける */
+:root { color-scheme: light;
+        --bg: #f6f7f9; --fg: #1b1f24; --sub: #5b6470; --card: #fff; --line: #d5dae0; --accent: #0b6bcb; --warn: #c62828;
         --knob: #e3e7ec; --knob-tick: #9aa3ad; --knob-dimple: #c3cad3; --fg2: #3a424c; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #15181c; --fg: #e8ebef; --sub: #9aa3ad; --card: #1f242a; --line: #353c45; --accent: #4ea1f5; --warn: #e05252;
+:root[data-theme="dark"] { color-scheme: dark;
+          --bg: #15181c; --fg: #e8ebef; --sub: #9aa3ad; --card: #1f242a; --line: #353c45; --accent: #4ea1f5; --warn: #e05252;
           --knob: #2c333b; --knob-tick: #5b6470; --knob-dimple: #1a1e23; --fg2: #c3cad2; }
-}
 * { box-sizing: border-box; }
 a { color: var(--accent); }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; }
@@ -24,6 +25,8 @@ body.cols2 .freq { font-size: clamp(1.3rem, 6vw, 4.5rem); }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 16px; }
 h1 { font-size: 1.1rem; margin: 0; }
 .langbtn { flex: none; font-size: .85rem; padding: 6px 12px; }
+/* 画面の色の切り替え（言語のボタンと同じ形） */
+.themesel { font-family: inherit; padding: 6px 4px 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); }
 .freq { font-family: ui-monospace, Consolas, monospace; font-size: clamp(2.4rem, 13vw, 4.5rem); font-weight: 700;
         text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 8px 4px; }
 .unitrow { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0 16px; flex-wrap: wrap; }

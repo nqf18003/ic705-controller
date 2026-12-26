@@ -58,7 +58,7 @@ function log(msg) {
 }
 // バンドの記憶だけの記録（2026-11-15）。いつもの記録は読み出しですぐ流れて消えるので、バンドの記憶の読み書きと
 // バンドボタンで移った先・その理由だけを別に残す（古い順。つなぐたびに消す）。APP_VER は、古い版が開かれていないか見分けるため。
-const APP_VER = '2026-12-23-5'; // 変えたら sw.js の CACHE も同じ名前に変える
+const APP_VER = '2026-12-26-1'; // 変えたら sw.js の CACHE も同じ名前に変える
 function blog(msg) {
   log(msg);
   const el = $('bandLog');
@@ -978,9 +978,9 @@ class Knob {
       this.turn(e.deltaY < 0 ? 10 : -10);
     }, { passive: false });
     new ResizeObserver(() => this.draw()).observe(canvas);
-    // 色は 1 回だけ読んで覚える（2026-11-18 見直し。前は回すたびに画面の色の設定を調べ直していた）。明るい・暗い表示が切り替わったら読み直す
+    // 色は 1 回だけ読んで覚える（2026-11-18 見直し。前は回すたびに画面の色の設定を調べ直していた）。画面の色が切り替わったら読み直す（theme.js の知らせ）
     this.colors = null;
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { this.colors = null; this.draw(); });
+    window.addEventListener('themechange', () => { this.colors = null; this.draw(); });
   }
   setEnabled(v) { this.enabled = v; if (!v) this.drag = null; this.draw(); }
   pointAngle(e) {
