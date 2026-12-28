@@ -4,7 +4,7 @@
 
 **⬇ ダウンロード（パソコン用 zip。オフラインで使用可）: https://github.com/nqf18003/ic705-controller/releases/latest**
 
-> パソコンと Android の USB・Bluetooth で、実機での動作を確認しています。
+> パソコンと Android の USB・Bluetooth、iPad（Bluefy）の Bluetooth で、実機での動作を確認しています。
 > 送信（CW の文章など）もできるページなので、使うときはご注意ください。
 
 [English is below](#ic-705-usbbluetooth-controller-for-cw)
@@ -13,7 +13,8 @@ Icom IC-705 に USB か Bluetooth でつなぎ、ブラウザーから操作す�
 
 ## 使えるもの
 - パソコンの Chrome・Edge、Android の Chrome
-- Firefox・Safari・iPhone・iPad では使えません。
+- iPad は [Bluefy](https://apps.apple.com/app/id1492822055)（Web Bluetooth 対応ブラウザー）で使えます（Bluetooth 接続のみ）。周波数・各種設定の切り替え、CW の定型文送信を実機で確認しました。iPhone の Bluefy は未確認です。
+- Firefox・Safari では使えません。
 
 ## できること
 - 周波数の表示・コピー、つまみで周波数を合わせる、ダイヤルロック、バンドの切り替え
@@ -45,11 +46,12 @@ MIT License（[LICENSE](LICENSE)）
 
 **⬇ Download (zip for PC, works offline): https://github.com/nqf18003/ic705-controller/releases/latest**
 
-> Tested with a real IC-705 over USB and Bluetooth, on a PC and on Android.
+> Tested with a real IC-705 over USB and Bluetooth on a PC and on Android, and over Bluetooth on iPad (Bluefy).
 > This page can make the radio transmit (CW messages etc.), so please be careful.
 
 A simple web page to control the Icom IC-705 over USB or Bluetooth from Chrome/Edge on a PC or Chrome on Android
-(Firefox, Safari, iPhone and iPad are not supported).
+(Firefox and Safari are not supported).
+On iPad, it works with the [Bluefy](https://apps.apple.com/app/id1492822055) browser (Bluetooth only). Frequency and settings control and sending CW messages were tested with a real IC-705. Bluefy on iPhone is untested.
 Select "USB" or "Bluetooth" from the list and press "Connect". See "First-time setup" on the page. "Demo" works without a radio.
 
 The page only sends CI-V commands to the radio. Nothing is sent to any other service; settings stay in your browser.
